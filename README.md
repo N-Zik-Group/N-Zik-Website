@@ -165,8 +165,11 @@ See the [N-Zik credits](https://github.com/N-Zik-Group/N-Zik/blob/main/ComposeN-
 
 Made with ❤️ by the N-Zik Group community · Project license: GPLv3 - see [LICENSE](LICENSE)
 
-# ⚠️ Disclaimer
-
-The site's contents are not affiliated with, funded, authorized, endorsed by, or in any way associated with YouTube, Google LLC, or any of its affiliates or subsidiaries.
-
-Any trademarks, service marks, trade names, or other intellectual property rights used in this project remain the property of their respective owners.
+> [!WARNING]
+> ## Legal disclaimer
+>
+> N-Zik Website is an independent project with no affiliation with, funding from, authorization from, or endorsement by YouTube, Google LLC, or their affiliates and subsidiaries.
+>
+> All trademarks, service marks, trade names, and other intellectual property referenced in this project belong to their respective owners.
+>
+> See the [N-Zik Android README](https://github.com/N-Zik-Group/N-Zik#readme) for the YouTube Music terms and regional availability notice.
