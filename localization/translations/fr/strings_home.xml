@@ -20,7 +20,7 @@
     <string name="navigation_playback_queue_label">File d\'attente de lecture</string>
     <string name="navigation_playlists_label">Playlists</string>
     <string name="navigation_profiles_label">Profils</string>
-    <string name="navigation_rewind_label">Rewind</string>
+    <string name="navigation_rewind_label">Rétrospective</string>
     <string name="navigation_search_label">Rechercher</string>
     <string name="navigation_switch_to_dark_theme">Basculer vers le thème sombre</string>
     <string name="navigation_switch_to_light_theme">Basculer vers le thème clair</string>
