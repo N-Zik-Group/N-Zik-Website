@@ -929,8 +929,6 @@ a > img:hover {
     opacity: 1 !important;
   }
   .hero-particles-container {
-    background-image:
-      url('../images/hero-bg-top.svg'), url('../images/hero-bg-bottom.svg');
     background-repeat: no-repeat;
     background-position:
       top right,
