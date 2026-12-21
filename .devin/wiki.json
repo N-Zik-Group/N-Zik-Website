@@ -1,13 +1,14 @@
 {
   "repo_notes": [
     "N-Zik Website is the official website for the N-Zik app, hosted on Vercel at n-zik.vercel.app.",
-    "Zero-build static site: vanilla HTML/CSS/JavaScript, no framework, no build step, no dependencies.",
+    "The site serves static HTML, CSS and JavaScript with no application build step. Identify bundled third-party scripts separately from site-owned logic.",
     "The entire site lives in index.html (single page); styles in css/ (style.css, custom.css, fonts.css), scripts in js/.",
     "Localization: four English catalogs under localization/source/ and Crowdin exports under localization/translations/<locale>/; all 48 locales are selectable in the footer.",
     "The i18n loader (js/multilingual.js) fetches strings via fetch(), so the site requires an HTTP server (file:// breaks language loading).",
     "Translations are coordinated on Crowdin (N-Zik project); the footer selector in index.html is updated manually per locale.",
     "The project is based on the website from RiMusic.",
-    "Tone: concise, developer-friendly; this is a marketing/landing site, not an application."
+    "Tone: concise, developer-friendly; this is a marketing/landing site, not an application.",
+    "Use relative paths, anchor each walkthrough in current source files, and check links against index.html. Describe only the website, linking to upstream projects for app internals."
   ],
   "pages": [
     {
@@ -97,7 +98,43 @@
       "title": "Contributing",
       "page_notes": [
         {
-          "content": "How to add a translation: configure localization/translations/<locale>/ and add the language to the footer selector in index.html; pull request process."
+          "content": "Follow CONTRIBUTING.md for changes. Preserve source keys, the regional mappings in crowdin.yml and the footer selector. Translation values are managed in Crowdin."
+        }
+      ]
+    },
+    {
+      "title": "Localization fallback and accessibility",
+      "parent": "i18n System",
+      "page_notes": [
+        {
+          "content": "Follow js/multilingual.js from language selection to English fallback. Map the four English XML catalogs to home, features, download and footer. Explain safe text insertion, line breaks and data-i18n attributes. Use tests/multilingual.test.cjs and tests/test_strings.py for edge cases."
+        }
+      ]
+    },
+    {
+      "title": "Scripts and interactions",
+      "parent": "Technology Stack",
+      "page_notes": [
+        {
+          "content": "Map the script tags in index.html to js/additional.js, js/reveal.js, js/main.min.js and js/scrollreveal.min.js. Separate bundled behavior from tested interactions in tests/additional.test.cjs."
+        }
+      ]
+    },
+    {
+      "title": "Validation",
+      "parent": "Contributing",
+      "page_notes": [
+        {
+          "content": "Read rules/BUILD.md and .github/workflows/tests.yml. Show the Python and Node commands, then describe manual mobile and desktop checks over HTTP. Distinguish test coverage from visual verification."
+        }
+      ]
+    },
+    {
+      "title": "Hosting configuration",
+      "parent": "Deployment & SEO",
+      "page_notes": [
+        {
+          "content": "Follow vercel.json for response headers, then compare robots.txt, sitemap.xml and the metadata in index.html. Do not imply that changing a local checkout deploys it."
         }
       ]
     }
