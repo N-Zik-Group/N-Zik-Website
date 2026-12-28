@@ -133,6 +133,8 @@ class Multilingual {
     nl: { feature_offline_caching_title: "Smart Offline caching." },
   };
 
+  static languageAliases = new Map([["nb", "no"], ["nn", "no"], ["in", "id"], ["iw", "he"]]);
+  static escapes = new Map([["n", "\n"], ["t", "\t"], ["'", "'"], ['"', '"'], ["\\", "\\"]]);
   static sessionPreferences = new Map();
 
   static readPreference(key) {
@@ -179,30 +181,21 @@ class Multilingual {
     const exact = find(code);
     if (exact) return exact;
     const [base, ...subtags] = code.split("-");
-    let candidate = base;
-    if (base === "zh") {
-      const traditional = subtags.includes("hant") ||
-        (!subtags.includes("hans") && subtags.some((part) => ["tw", "hk", "mo"].includes(part)));
-      candidate = traditional ? "zh-rtw" : "zh-rcn";
-    } else if (base === "sr" && (subtags.includes("latn") || (!subtags.includes("cyrl") && subtags.includes("cs")))) {
-      candidate = "sr-rcs";
-    } else if (base === "pt" && /^(?:[a-z]{4}-)?br(?:-|$)/.test(subtags.join("-"))) {
-      candidate = "pt-rbr";
-    } else if (base === "nb" || base === "nn") {
-      candidate = "no";
-    } else if (base === "in" || base === "iw") {
-      candidate = base === "in" ? "id" : "he";
-    }
-    return find(candidate) || find(base) || "en";
+    return find(this.preferredCatalog(base, subtags)) || find(base) || "en";
+  }
+
+  preferredCatalog(base, subtags) {
+    // An explicit script takes precedence over the regional default.
+    const usesScript = (script, alternate, regions) => subtags.includes(script) ||
+      (!subtags.includes(alternate) && regions.some((region) => subtags.includes(region)));
+    if (base === "zh") return usesScript("hant", "hans", ["tw", "hk", "mo"]) ? "zh-rtw" : "zh-rcn";
+    if (base === "sr") return usesScript("latn", "cyrl", ["cs"]) ? "sr-rcs" : "sr";
+    if (base === "pt" && /^(?:[a-z]{4}-)?br(?:-|$)/.test(subtags.join("-"))) return "pt-rbr";
+    return Multilingual.languageAliases.get(base) ?? base;
   }
 
   _decode(string) {
-    return string
-      .replace(/\\n/g, "\n")
-      .replaceAll("\\'", "'")
-      .replaceAll('\\"', '"')
-      .replaceAll("\\\\", "\\")
-      .replaceAll("\\t", "\t");
+    return string.replace(/\\(.)/g, (pair, code) => Multilingual.escapes.get(code) ?? pair);
   }
   captureHtmlFallbacks() {
     if (this.htmlFallbacksCaptured) return;

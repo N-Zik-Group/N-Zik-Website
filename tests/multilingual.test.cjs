@@ -27,7 +27,8 @@ test("regional browser languages resolve to an existing catalog", () => {
     "nb-NO": "no", "nn-NO": "no", "no-NO": "no",
     zh: "zh-rCN", "zh-CN": "zh-rCN", "zh-Hans": "zh-rCN",
     "zh-TW": "zh-rTW", "zh-Hant": "zh-rTW", "zh-HK": "zh-rTW",
-    "zh-Hans-TW": "zh-rCN", "zh-Hant-CN": "zh-rTW",
+    "zh-Hans-TW": "zh-rCN", "zh-Hant-CN": "zh-rTW", "zh_MO": "zh-rTW",
+    "SR_latn_cs": "sr-rCS", "pt_LATN_br": "pt-rBR", "pt-PT-x-br": "pt",
     "sr-Latn-RS": "sr-rCS", "sr-CS": "sr-rCS", "sr-Cyrl-RS": "sr", "sr-Cyrl-CS": "sr",
     "in-ID": "id", "iw-IL": "he", "unknown-XX": "en",
   };
@@ -52,6 +53,14 @@ test("each language option keeps its regional variant", () => {
   for (const locale of supported) {
     assert.equal(create("fr", locale).loader.language, locale);
   }
+});
+
+test("catalog escapes are decoded exactly once", () => {
+  const { loader } = create();
+  assert.equal(loader._decode("a\\nb\\tc\\'d\\\"e"), "a\nb\tc'd\"e");
+  assert.equal(loader._decode("\\\\n\\\\t\\\\'\\\\\""), "\\n\\t\\'\\\"");
+  assert.equal(loader._decode("\\\\\\n"), "\\\n");
+  assert.equal(loader._decode("\\q\\u0020\\"), "\\q\\u0020\\");
 });
 
 test("localized elements fall back to English when translations are partial", () => {
