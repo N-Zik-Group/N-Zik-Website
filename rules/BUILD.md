@@ -1,5 +1,6 @@
 ## Verification
 
+- Install the test dependency in a virtual environment with `python -m pip install -r requirements-test.txt`.
 - `python -B -m unittest discover -s tests -v`
 - `node --test "tests/*.test.cjs"`
 - Run these tests for website behavior, localization or test changes. For instruction-only changes, inspect the diff and run `git diff --check`; report the checks actually run and any remaining verification.

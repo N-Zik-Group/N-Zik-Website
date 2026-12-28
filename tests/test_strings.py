@@ -1,19 +1,46 @@
-"""Verify localization resources with python -m unittest discover -s tests -v."""
+"""Verify site catalogs and their HTML references."""
 
 from html.parser import HTMLParser
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
-import xml.etree.ElementTree as ET
+
+from defusedxml import ElementTree as ET
+from defusedxml.common import DTDForbidden
 
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCALIZATION = ROOT / "localization"
+CATALOG_LIMIT = 512 * 1024
 CATALOGS = {
     "strings_home.xml": ("hero_", "navigation_"),
     "strings_features.xml": ("feature_",),
     "strings_download.xml": ("download_",),
     "strings_footer.xml": ("footer_",),
 }
+
+
+def load_catalog(path):
+    with path.open("rb") as source:
+        data = source.read(CATALOG_LIMIT + 1)
+    if len(data) > CATALOG_LIMIT:
+        raise ValueError(f"{path}: catalog exceeds {CATALOG_LIMIT} bytes")
+    return ET.fromstring(data.decode("utf-8"), forbid_dtd=True)
+
+
+class CatalogParserTest(unittest.TestCase):
+    def test_rejects_doctypes_malformed_and_oversized_xml(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "strings.xml"
+            path.write_bytes(b'<!DOCTYPE resources [<!ENTITY text "example">]><resources>&text;</resources>')
+            with self.assertRaises(DTDForbidden):
+                load_catalog(path)
+            path.write_bytes(b"<resources>")
+            with self.assertRaises(ET.ParseError):
+                load_catalog(path)
+            path.write_bytes(b"<resources/>".ljust(CATALOG_LIMIT + 1))
+            with self.assertRaisesRegex(ValueError, "exceeds"):
+                load_catalog(path)
 
 
 class TranslationReferences(HTMLParser):
@@ -52,7 +79,7 @@ class StringResourcesTest(unittest.TestCase):
         self.source_files = sorted((LOCALIZATION / "source").glob("*.xml"))
         self.locales = sorted(path for path in (LOCALIZATION / "translations").iterdir() if path.is_dir())
         self.files = self.source_files + [p for locale in self.locales for p in locale.glob("*.xml")]
-        self.source_keys = {entry.attrib["name"] for path in self.source_files for entry in ET.parse(path).getroot()}
+        self.source_keys = {entry.attrib["name"] for path in self.source_files for entry in load_catalog(path)}
 
     def test_loader_and_source_catalogs_match(self):
         self.assertEqual({path.name for path in self.source_files}, set(CATALOGS))
@@ -63,9 +90,9 @@ class StringResourcesTest(unittest.TestCase):
     def test_xml_is_valid_utf8_without_bom(self):
         for path in self.files:
             with self.subTest(locale=path.parent.name):
-                data = path.read_bytes()
-                self.assertFalse(data.startswith(b"\xef\xbb\xbf"))
-                self.assertEqual(ET.fromstring(data.decode("utf-8")).tag, "resources")
+                with path.open("rb") as source:
+                    self.assertNotEqual(source.read(3), b"\xef\xbb\xbf")
+                self.assertEqual(load_catalog(path).tag, "resources")
 
     def test_keys_are_unique_and_known_in_every_locale(self):
         for folder in [LOCALIZATION / "source", *self.locales]:
@@ -73,7 +100,7 @@ class StringResourcesTest(unittest.TestCase):
                 keys = []
                 for path in folder.glob("*.xml"):
                     self.assertIn(path.name, CATALOGS)
-                    for entry in ET.parse(path).getroot():
+                    for entry in load_catalog(path):
                         key = entry.attrib["name"]
                         keys.append(key)
                         self.assertTrue(key.startswith(CATALOGS[path.name]))
@@ -142,7 +169,6 @@ class StringResourcesTest(unittest.TestCase):
     def test_video_names_reference_localized_text(self):
         page = TranslationReferences()
         page.feed((ROOT / "index.html").read_text(encoding="utf-8"))
-        source = {entry.attrib["name"] for path in self.source_files for entry in ET.parse(path).getroot()}
         names = set()
         for video in page.videos:
             with self.subTest(video=video["src"]):
@@ -153,14 +179,14 @@ class StringResourcesTest(unittest.TestCase):
                 else:
                     self.assertTrue(video.get("aria-label"))
                     name = video["data-i18n-aria-label"]
-                self.assertIn(name, source)
+                self.assertIn(name, self.source_keys)
                 self.assertNotIn(name, names)
                 names.add(name)
 
     def test_resources_are_sorted_within_each_domain(self):
         for path in self.files:
             with self.subTest(locale=path.parent.name):
-                keys = [entry.attrib["name"] for entry in ET.parse(path).getroot()]
+                keys = [entry.attrib["name"] for entry in load_catalog(path)]
                 for domain in ("hero", "navigation", "feature", "download", "footer"):
                     group = [key for key in keys if key.startswith(domain + "_")]
                     self.assertEqual(group, sorted(group))

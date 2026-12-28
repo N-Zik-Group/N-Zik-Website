@@ -48,9 +48,11 @@ word order and agreement in each language. The six theme previews use individual
 keys to preserve their existing Turkish labels, including the spacing in the
 sixth label, which a shared numbered template would change.
 
-These commands check the catalogs and their references without additional dependencies.
+The Python tests use defusedxml to check catalog files. Install the test dependency
+in a virtual environment and run both suites from the repository root.
 
 ```sh
+python -m pip install -r requirements-test.txt
 python -B -m unittest discover -s tests -v
 node --test tests/*.test.cjs
 ```
