@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="download_companion_description">WindowsとLinuxのデスクトップコンパニオン: ローカルWi-Fi(QRコードまたは手動コード)を介して携帯電話とペアリングし、ライブラリを閲覧します。 あなたの電話が埋め込まれたVLCを介してオーディオをストリーミングしながら、キューを管理し、大画面で聞く、VLCのインストールは必要ありません。 携帯電話は真実の単一のソースを維持し、コンパニオンはスタンドアロンN-Zikデスクトップアプリへの途中で移行製品です。</string>
+    <string name="download_android_minimum">最小 {android}</string>
+    <string name="download_companion_audio">システム {player} または {package}</string>
+    <string name="download_companion_audio_label">Linux オーディオ</string>
+    <string name="download_companion_description">QRコードまたは手動コードを使用して、Android携帯電話をローカルWi-Fi経由でペアリングします。 あなたの電話が音楽をストリーミングしながら、あなたのライブラリを閲覧し、キューを管理し、あなたのコンピュータを聞く。 {playback} このコンパニオンは、スタンドアロンのデスクトップアプリが利用可能になるまで携帯電話に依存します。</string>
+    <string name="download_companion_phone">ペアリング済み {platform} 電話</string>
+    <string name="download_companion_phone_label">必須</string>
     <string name="download_companion_platforms">N-Zik Desktop Compagnon · Windows &amp; Linux</string>
+    <string name="download_companion_playback">WindowsとFlatpakにはVLCが含まれています。その他のLinuxビルドでは、システム上でVLCが必要です。</string>
+    <string name="download_companion_requirements">デスクトップの要件</string>
+    <string name="download_companion_stack_label">デスクトップ スタック</string>
+    <string name="download_companion_systems_label">デスクトップ</string>
     <string name="download_description">N-Zik Nowをダウンロード</string>
     <string name="download_desktop_on_devglobe">N-Zik Desktop Compagnon がDevGlobe で起動</string>
     <string name="download_get_it_on_androidfreeware">Androidフリーウェアで入手する</string>
@@ -15,5 +24,9 @@
     <string name="download_get_the_desktop_companion_beta_on_github">GitHubでデスクトップコンパニオン(ベータ版)を入手</string>
     <string name="download_get_the_desktop_companion_on_github">GitHubでデスクトップコンパニオンを取得する</string>
     <string name="download_launched_on_devglobe">DevGlobe で起動</string>
+    <string name="download_release_label">{tag} をリリース</string>
+    <string name="download_release_requirements">リリース要件</string>
+    <string name="download_source_label">ソース (main)</string>
+    <string name="download_source_requirements">ソースの要件</string>
     <string name="download_title">お気に入りの音楽を再生</string>
 </resources>
