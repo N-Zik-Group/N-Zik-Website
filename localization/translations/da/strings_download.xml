@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="download_companion_description">Den stationære følgesvend til Windows og Linux: Par den med din telefon over lokal Wi-Fi (QR-kode eller manuel kode), og gennemse derefter dit bibliotek, styre køen og lytte på en stor skærm, mens din telefon streams lyden gennem en indlejret VLC, ingen VLC installere nødvendig. Telefonen forbliver den eneste kilde til sandhed, og følgesvend er en overgangsprodukt på vej til standalone N-Zik desktop app.</string>
+    <string name="download_android_minimum">Min. {android}</string>
+    <string name="download_companion_audio">System {player} eller {package}</string>
+    <string name="download_companion_audio_label">Linux lyd</string>
+    <string name="download_companion_description">Parre din Android-telefon via lokalt Wi-Fi ved hjælp af en QR-kode eller manuel kode. Gennemse dit bibliotek, styre køen og lytte på din computer, mens din telefon streams musikken. {playback} Lederen er afhængig af telefonen, indtil den standalone desktop app er tilgængelig.</string>
+    <string name="download_companion_phone">Parret {platform} telefon</string>
+    <string name="download_companion_phone_label">Kræver</string>
     <string name="download_companion_platforms">N-Zik Desktop Compagnon · Windows &amp; Linux</string>
+    <string name="download_companion_playback">Windows og Flatpak omfatter VLC. Andre Linux builds kræver VLC på dit system.</string>
+    <string name="download_companion_requirements">Krav til skrivebord</string>
+    <string name="download_companion_stack_label">Skrivebord stak</string>
+    <string name="download_companion_systems_label">Skrivebord</string>
     <string name="download_description">Download N-Zik Nu.</string>
     <string name="download_desktop_on_devglobe">N-Zik Desktop Compagnon lanceret på DevGlobe</string>
     <string name="download_get_it_on_androidfreeware">Få det på AndroidFreeware</string>
@@ -15,5 +24,9 @@
     <string name="download_get_the_desktop_companion_beta_on_github">Få den stationære følgesvend (Beta) på GitHub</string>
     <string name="download_get_the_desktop_companion_on_github">Få den stationære følgesvend på GitHub</string>
     <string name="download_launched_on_devglobe">Startet på DevGlobe</string>
+    <string name="download_release_label">Frigiv {tag}</string>
+    <string name="download_release_requirements">Krav til frigivelse</string>
+    <string name="download_source_label">Kilde (hoved)</string>
+    <string name="download_source_requirements">Krav til kilden</string>
     <string name="download_title">Lyt til din favorit musik</string>
 </resources>
