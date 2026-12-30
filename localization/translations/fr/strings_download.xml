@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="download_companion_description">Le compagnon de bureau pour Windows et Linux : associez-le à votre téléphone via le Wi-Fi local (code QR ou code manuel), puis parcourez votre bibliothèque, gérez la file d\'attente et écoutez sur un grand écran pendant que votre téléphone diffuse l\'audio via un VLC intégré, sans installation VLC requise. Le téléphone reste la seule source de vérité, et le compagnon est un produit transitoire sur le chemin vers l\'application de bureau autonome N-Zik.</string>
+    <string name="download_android_minimum">Min. {android}</string>
+    <string name="download_companion_audio">Système {player} ou {package}</string>
+    <string name="download_companion_audio_label">Audio Linux</string>
+    <string name="download_companion_description">Pair your Android phone over local Wi-Fi using a QR code or manual code. Browse your library, manage the queue and listen on your computer while your phone streams the music. {playback} The companion relies on the phone until the standalone desktop app is available.</string>
+    <string name="download_companion_phone">Téléphone {platform} appairé</string>
+    <string name="download_companion_phone_label">Nécessite</string>
     <string name="download_companion_platforms">N-Zik Desktop Compagnon · Windows &amp; Linux</string>
+    <string name="download_companion_playback">Windows et Flatpak incluent VLC, d\'autres versions de Linux nécessitent VLC sur votre système.</string>
+    <string name="download_companion_requirements">Exigences de bureau</string>
+    <string name="download_companion_stack_label">Pile de bureau</string>
+    <string name="download_companion_systems_label">Bureau</string>
     <string name="download_description">Téléchargez N-Zik dès maintenant.</string>
     <string name="download_desktop_on_devglobe">Lancement de N-Zik Desktop Compagnon sur DevGlobe</string>
     <string name="download_get_it_on_androidfreeware">Obtenez-le sur AndroidFreeware</string>
@@ -15,5 +24,9 @@
     <string name="download_get_the_desktop_companion_beta_on_github">Obtenez le compagnon de bureau (Beta) sur GitHub</string>
     <string name="download_get_the_desktop_companion_on_github">Obtenez le compagnon de bureau sur GitHub</string>
     <string name="download_launched_on_devglobe">Lancement de N-Zik sur DevGlobe</string>
+    <string name="download_release_label">Libérer {tag}</string>
+    <string name="download_release_requirements">Exigences de publication</string>
+    <string name="download_source_label">Source (principale)</string>
+    <string name="download_source_requirements">Exigences de source</string>
     <string name="download_title">Écoutez votre musique préférée</string>
 </resources>
