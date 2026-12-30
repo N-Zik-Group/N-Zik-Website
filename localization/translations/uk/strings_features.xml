@@ -14,6 +14,13 @@
     <string name="feature_carousel_title">Карусель режим \"Гравців\".</string>
     <string name="feature_classic_player_alt">Класичний гравець</string>
     <string name="feature_compatibility_description">Насолоджуйтесь вашою музикою всюди! N-Zik сумісний з Android Mobile, Android Auto, Android Autotive, та Android TV. (пізнішою версією Wear OS).</string>
+    <string name="feature_compatibility_main_maximum">Основний макс API</string>
+    <string name="feature_compatibility_main_target">Головна ціль</string>
+    <string name="feature_compatibility_maximum">Не оголошено</string>
+    <string name="feature_compatibility_release_maximum">Макс. API релізу</string>
+    <string name="feature_compatibility_release_target">Відпустити ціль</string>
+    <string name="feature_compatibility_stack_label">стек Android</string>
+    <string name="feature_compatibility_target">API {level}</string>
     <string name="feature_compatibility_title">Кілька пристроїв сумісності.</string>
     <string name="feature_dark_theme_alt">Темна тема</string>
     <string name="feature_discord_description">Показує ваше поточне музичне посилання, показуючи трек прямо на вашому Discord профілі.</string>
