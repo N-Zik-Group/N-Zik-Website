@@ -14,6 +14,13 @@
     <string name="feature_carousel_title">Karusellin Pelaajanäkymä.</string>
     <string name="feature_classic_player_alt">Klassinen pelaaja</string>
     <string name="feature_compatibility_description">Nauti musiikistasi kaikkialla! N-Zik on yhteensopiva Android Mobile, Android Tablet, Android Auto, ja Android TV. (Myöhemmin Wear OS).</string>
+    <string name="feature_compatibility_main_maximum">Tärkein max API</string>
+    <string name="feature_compatibility_main_target">Tärkein kohde</string>
+    <string name="feature_compatibility_maximum">Ei ilmoitettu.</string>
+    <string name="feature_compatibility_release_maximum">Vapauta max API</string>
+    <string name="feature_compatibility_release_target">Vapauta kohde</string>
+    <string name="feature_compatibility_stack_label">Android pino</string>
+    <string name="feature_compatibility_target">API {level}</string>
     <string name="feature_compatibility_title">Usean Laitteen Yhteensopivuus.</string>
     <string name="feature_dark_theme_alt">Tumma Teema</string>
     <string name="feature_discord_description">Näytä nykyinen musiikillinen väesi pois näyttämällä soittokappaletta suoraan Discord-profiilissasi.</string>
