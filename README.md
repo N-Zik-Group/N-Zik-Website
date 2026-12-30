@@ -9,11 +9,11 @@
   </p>
   <p>
     A desktop companion is available: <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon">N-Zik Desktop Compagnon</a>
-    for Windows and Linux - pair it with your phone over local Wi-Fi (QR code or manual code),
-    then browse your library, manage the queue and listen on a large screen while your phone
-    streams the audio through an embedded VLC, no VLC install needed. The phone stays the
-    single source of truth, and the companion is a transitional product on the way to the
-    standalone N-Zik desktop app.
+    for Windows and Linux. Pair it with your Android phone over local Wi-Fi
+    using a QR code or manual code, then browse your library, manage the queue and listen
+    on your computer. Windows and Flatpak include VLC. Other Linux builds use the system
+    VLC installation. The phone stays the single source of truth, and the companion is a
+    transitional product on the way to the standalone N-Zik desktop app.
   </p>
   <p>
     <strong>N-Zik</strong> is a side project I originally built for myself and friends, not chasing glory.
@@ -33,6 +33,12 @@
   <br><br>
 <div align="center">
   
+  <p align="center">
+    <a href="CONTRIBUTING.md"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/website-hosting.svg" alt="Website hosting requirements" /></a>
+    <a href="index.html"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/website-build.svg" alt="Site build requirements" /></a>
+    <a href="index.html"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/website-stack.svg" alt="Website development stack" /></a>
+  </p>
+
   [![License: GPL v3](https://img.shields.io/github/license/N-Zik-Group/N-Zik-Website?style=flat&color=blue)](https://www.gnu.org/licenses/gpl-3.0)
   [![CodeFactor](https://img.shields.io/codefactor/grade/github/N-Zik-Group/N-Zik-Website?style=flat&label=CodeFactor)](https://www.codefactor.io/repository/github/n-zik-group/n-zik-website)
 
@@ -62,7 +68,7 @@ Join the N-Zik Discord:
 
 - 🌍 **Multilingual Support**: Choose your language from the language menu. English catalogs live in `localization/source/`.
 - 📥 **Download Hub**: Store badges for GitHub, F-Droid, IzzyOnDroid, OpenAPK, AndroidFreeware, Obtainium and Appteka.
-- 🖥️ **N-Zik Desktop Compagnon** (Windows & Linux): Pair it with your phone over local Wi-Fi (QR code or manual code), then browse your library, manage the queue and listen on a large screen while your phone streams the audio through an embedded VLC, no VLC install needed. The phone stays the single source of truth.
+- 🖥️ **N-Zik Desktop Compagnon** for Windows and Linux lets you browse your library, manage the queue and listen on your computer. Pair it with N-Zik on your Android phone over local Wi-Fi.
 - 🎬 **Feature Showcase**: 11 demo videos - home, Glass, lyrics, audio visualizer, rewind, songs, search, OTA updates, carrousel, artist pages and settings.
 - 🎨 **Theme Store (BETA)**: Preview community themes and browse the [Theme Store repository](https://github.com/N-Zik-Group/N-Zik-Theme-Store).
 - 🫧 **Optional Glass Effect (BETA)**: The app keeps Glass off on fresh installations. Settings let you choose native, contour-only or Glass presentation by category and adjust rendering quality. Glass may increase rendering work and battery use; it can be lowered or disabled to suit your device.

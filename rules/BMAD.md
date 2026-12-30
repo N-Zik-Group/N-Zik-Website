@@ -1,4 +1,4 @@
-# BMad technical reference — N-Zik Website
+# BMad technical reference - N-Zik Website
 
 ## Workspace and installation
 
