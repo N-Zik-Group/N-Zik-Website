@@ -84,6 +84,159 @@ test("localized elements fall back to English when translations are partial", ()
   assert.equal(elements[1].lang, "en");
 });
 
+test("the companion description requires one playback slot and keeps the language of each part", () => {
+  const name = "download_companion_description";
+  const playback = "download_companion_playback";
+  const element = {
+    textContent: "Static playback requirements",
+    getAttribute: (key) => ({ name, "data-i18n-playback": playback })[key],
+    setAttribute(key, value) { this[key] = value; },
+    replaceChildren(...nodes) { this.nodes = nodes; },
+  };
+  const document = {
+    body: { getElementsByTagName: () => [element], querySelectorAll: () => [] },
+    createElement: (tagName) => ({ tagName, replaceChildren(...nodes) { this.nodes = nodes; } }),
+  };
+  const { loader } = create("fr", null, [], { document });
+  loader.captureHtmlFallbacks();
+  loader.selectedValues = { [name]: "Ancien message" };
+  loader.updateDom();
+  assert.deepEqual(element.nodes, ["Static playback requirements"]);
+  loader.defaultValues = { [name]: "Pair first. {playback}", [playback]: "Linux requires VLC or Flatpak." };
+  for (const old of ["Ancien message", "{playback} et {playback}"]) {
+    loader.selectedValues = { [name]: old };
+    loader.updateDom();
+    assert.equal(element.lang, "en");
+    assert.equal(element.nodes[0], "Pair first. ");
+    assert.deepEqual(element.nodes[1].nodes, ["Linux requires VLC or Flatpak."]);
+  }
+  loader.selectedValues = { [name]: "{playback} Associez votre téléphone." };
+  loader.updateDom();
+  assert.equal(element.lang, "fr");
+  assert.equal(element.nodes[1].lang, "en");
+  assert.equal(element.nodes[2], " Associez votre téléphone.");
+  loader.selectedValues[playback] = "VLC sur Linux, sauf avec Flatpak.";
+  loader.updateDom();
+  assert.equal(element.nodes[1].lang, "fr");
+  assert.deepEqual(element.nodes[1].nodes, [loader.selectedValues[playback]]);
+});
+
+const badgeScript = fs.readFileSync(path.join(root, "js/compatibility.js"), "utf8");
+
+function publication() {
+  const common = { compileSdk: 37, targetSdk: 37, maxSdk: null, stack: ["Kotlin", "Jetpack Compose", "Media3"] };
+  return {
+    schema: 1,
+    mobile: {
+      release: { ...common, minSdk: 24, android: "7.0", tag: "v8.7.3", commit: "a".repeat(40) },
+      main: { ...common, minSdk: 26, android: "8.0" },
+    },
+    desktop: {
+      platforms: "Windows 10/11 · Linux x64", phone: "Android", linuxPlayer: "VLC",
+      bundledPackage: "Flatpak", stack: ["Kotlin", "Compose Desktop", "VLC"],
+    },
+  };
+}
+
+function badgePage(fetch) {
+  const groups = Array.from(html.matchAll(/<div class="project-badges" hidden>([\s\S]+?)<\/div>/g),
+    () => ({ hidden: true, previousElementSibling: { hidden: false } }));
+  const elements = [...html.matchAll(/<span(?: name="([^"]+)")? data-value="([^"]+)">([^<]*)<\/span>/g)]
+    .map(([, key, value, textContent]) => ({
+      dataset: { value }, textContent, parentElement: {},
+      getAttribute: (attribute) => attribute === "name" ? key : null,
+      replaceChildren(text) { this.textContent = text; },
+      setAttribute(attribute, value) { this[attribute] = value; },
+    }));
+  const { loader } = create("fr", null, elements);
+  loader.captureHtmlFallbacks();
+  const document = { querySelectorAll: (selector) => selector === ".project-badges" ? groups : elements };
+  const script = badgeScript + "\nProjectBadges;";
+  const badges = vm.runInNewContext(script, { document, fetch, AbortSignal });
+  const values = (field) => elements.filter((el) => el.dataset.value === field).map((el) => el.textContent);
+  const links = (field) => elements.filter((el) => el.dataset.value === field).map((el) => el.parentElement.href);
+  return { badges, loader, groups, values, elements, links };
+}
+
+test("all badge groups update from one validated release and preserve per-key language fallback", async () => {
+  let count = 0;
+  const data = publication();
+  const page = badgePage(async (url, options) => {
+    count++;
+    assert.equal(url, "https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/compatibility.json");
+    assert.equal(options.credentials, "omit");
+    assert.equal(options.redirect, "error");
+    return { ok: true, text: () => JSON.stringify(data) };
+  });
+  const { badges, loader, groups, values, elements } = page;
+  loader.selectedValues = { download_release_label: "Version {tag}", download_companion_phone: "Téléphone {platform} associé" };
+  await badges.load(loader);
+  assert.equal(groups.length, 5);
+  assert.ok(groups.every((group) => !group.hidden && group.previousElementSibling.hidden));
+  assert.deepEqual(values("tag"), Array(3).fill("Version v8.7.3"));
+  assert.deepEqual(values("releaseMinimum"), Array(3).fill("Min. Android 7.0 (API 24)"));
+  assert.deepEqual(values("mainMinimum"), Array(3).fill("Min. Android 8.0 (API 26)"));
+  assert.deepEqual(values("releaseTarget"), ["API 37"]);
+  const source = "https://github.com/N-Zik-Group/N-Zik/blob/" + data.mobile.release.commit;
+  assert.deepEqual(page.links("releaseMinimum"), Array(3).fill(source + "/gradle/libs.versions.toml"));
+  assert.deepEqual(page.links("releaseTarget"), [source + "/gradle/libs.versions.toml"]);
+  assert.deepEqual(page.links("releaseMax"), [source + "/ComposeN-Zik/build.gradle.kts"]);
+  assert.deepEqual(values("mainMax"), ["None declared"]);
+  assert.deepEqual(values("phone"), Array(2).fill("Téléphone Android associé"));
+  assert.deepEqual(values("platforms"), Array(2).fill("Windows 10/11 · Linux x64"));
+  assert.deepEqual(values("desktopStack"), Array(2).fill(data.desktop.stack.join(" · ")));
+  loader.language = "ar";
+  loader.selectedValues = { download_release_label: "الإصدار {tag}", download_android_minimum: "Missing placeholder" };
+  loader.updateDom();
+  assert.deepEqual(values("tag"), Array(3).fill("الإصدار \u2066v8.7.3\u2069"));
+  assert.deepEqual(values("phone"), Array(2).fill("Paired Android phone"));
+  assert.deepEqual(values("mainMinimum"), Array(3).fill("Min. Android 8.0 (API 26)"));
+  const tag = elements.find((el) => el.dataset.value === "tag");
+  const minimum = elements.find((el) => el.dataset.value === "mainMinimum");
+  assert.deepEqual([tag.lang, tag.dir, minimum.lang, minimum.dir], ["ar", "rtl", "en", "ltr"]);
+  assert.equal(count, 1);
+});
+
+test("a later release may change its minimum, target and maximum independently of main", async () => {
+  const data = publication();
+  Object.assign(data.mobile.release, { tag: "v9.1", minSdk: 29, android: "10", maxSdk: 35, targetSdk: 34 });
+  data.mobile.release.commit = "b".repeat(40);
+  const { badges, loader, values, links } = badgePage(async () => ({ ok: true, text: () => JSON.stringify(data) }));
+  await badges.load(loader);
+  assert.deepEqual(values("tag"), Array(3).fill("Release v9.1"));
+  assert.deepEqual(values("releaseMinimum"), Array(3).fill("Min. Android 10 (API 29)"));
+  assert.deepEqual(values("mainMinimum"), Array(3).fill("Min. Android 8.0 (API 26)"));
+  assert.deepEqual(values("releaseTarget"), ["API 34"]);
+  const source = "https://github.com/N-Zik-Group/N-Zik/blob/" + data.mobile.release.commit;
+  assert.deepEqual(links("releaseMinimum"), Array(3).fill(source + "/gradle/libs.versions.toml"));
+  assert.deepEqual(links("releaseTarget"), [source + "/gradle/libs.versions.toml"]);
+  assert.deepEqual(links("releaseMax"), [source + "/ComposeN-Zik/build.gradle.kts"]);
+  assert.deepEqual(values("releaseMax"), ["35"]);
+  assert.deepEqual(values("mainMax"), ["None declared"]);
+});
+
+test("offline, incomplete or malformed data keeps the static requirements links visible", async () => {
+  const fallbackLinks = [...html.matchAll(/<a href="([^"]+)" name="download_release_requirements">/g)];
+  const snapshot = "https://github.com/N-Zik-Group/N-Zik/blob/main/assets/stats/compatibility.json";
+  assert.deepEqual(fallbackLinks.map(([, href]) => href), Array(3).fill(snapshot));
+  const badCommit = publication();
+  badCommit.mobile.release.commit = "../main";
+  const invalid = publication();
+  invalid.mobile.main.maxSdk = 1;
+  const untrusted = publication();
+  untrusted.desktop.stack.push("<script>");
+  for (const fetch of [
+    async () => { throw new Error("offline"); },
+    async () => ({ ok: false }),
+    ...[invalid, untrusted, badCommit, {}, null].map((data) => async () => ({ ok: true, text: () => JSON.stringify(data) })),
+  ]) {
+    const { badges, loader, groups } = badgePage(fetch);
+    await badges.load(loader);
+    loader.updateDom();
+    assert.ok(groups.every((group) => group.hidden && !group.previousElementSibling.hidden));
+  }
+});
+
 test("loading catalogs preserves partial translations and the English fallback", async () => {
   const requested = [];
   const rootAttrs = new Map();

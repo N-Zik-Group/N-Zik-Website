@@ -394,6 +394,20 @@
                 >
                   N-Zik is a multilingual, open-source Android app for streaming music from YouTube Music. N-Zik Desktop Compagnon, its desktop companion, brings your library and playback to Windows and Linux.
                 </p>
+                <div class="project-requirements">
+                  <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/assets/stats/compatibility.json" name="download_release_requirements">Release requirements</a>
+                  <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/gradle/libs.versions.toml" name="download_source_requirements">Source requirements</a>
+                </div>
+                <div class="project-badges" hidden>
+                  <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/assets/stats/compatibility.json">
+                    <span name="download_release_label" data-value="tag">Release {tag}</span>
+                    <span name="download_android_minimum" data-value="releaseMinimum">Min. {android}</span>
+                  </a>
+                  <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/gradle/libs.versions.toml">
+                    <span name="download_source_label">Source (main)</span>
+                    <span name="download_android_minimum" data-value="mainMinimum">Min. {android}</span>
+                  </a>
+                </div>
                 <div class="hero-cta-">
                   <a tabindex="0" href="https://github.com/N-Zik-Group/N-Zik/releases/latest">
                     <span class="localized-badge"><span class="localized-badge-icon"><img src="images/get-it-on/GitHub.png" alt="" /></span><span name="download_get_it_on_github">Get it on GitHub</span></span>
@@ -430,15 +444,35 @@
                   </a>
                   <div class="pc-companion">
                     <h3 class="section-title">N-Zik Desktop Compagnon</h3>
-                    <p class="section-paragraph" name="download_companion_description">
-                      The desktop companion for Windows and Linux: pair it with your
-                      phone over local Wi-Fi (QR code or manual code), then browse
-                      your library, manage the queue and listen on a large screen
-                      while your phone streams the audio through an embedded VLC,
-                      no VLC install needed. The phone stays the single source of
-                      truth, and the companion is a transitional product on the way
-                      to the standalone N-Zik desktop app.
+                    <p class="section-paragraph" name="download_companion_description"
+                       data-i18n-playback="download_companion_playback">
+                      Pair your Android phone over local Wi-Fi using a QR code or manual code.
+                      Browse your library, manage the queue and listen on your computer while
+                      your phone streams the music. Windows and Flatpak include VLC. Other
+                      Linux builds require VLC on your system. The companion relies on the
+                      phone until the standalone desktop app is available.
                     </p>
+                    <div class="project-requirements">
+                      <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon#-requirements" name="download_companion_requirements">Desktop requirements</a>
+                    </div>
+                    <div class="project-badges" hidden>
+                      <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon#-requirements">
+                        <span name="download_companion_systems_label">Desktop</span>
+                        <span data-value="platforms"></span>
+                      </a>
+                      <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon#-requirements">
+                        <span name="download_companion_phone_label">Requires</span>
+                        <span name="download_companion_phone" data-value="phone">Paired {platform} phone</span>
+                      </a>
+                      <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon#-requirements">
+                        <span name="download_companion_audio_label">Linux audio</span>
+                        <span name="download_companion_audio" data-value="audio">System {player} or {package}</span>
+                      </a>
+                      <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/blob/main/ComposeN-Zik/build.gradle.kts" class="project-stack">
+                        <span name="download_companion_stack_label">Desktop stack</span>
+                        <span data-value="desktopStack"></span>
+                      </a>
+                    </div>
                     <div class="cta-cta">
                       <a tabindex="0" href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/releases/latest">
                         <span class="localized-badge"><span class="localized-badge-icon"><img src="images/get-it-on/GitHub.png" alt="" /></span><span name="download_get_the_desktop_companion_on_github">Get the desktop companion on GitHub</span></span>
@@ -1482,6 +1516,40 @@
                           Android Mobile, Android Tablet, Android Auto, Android
                           Automotive, and Android TV. Support for Wear OS is planned.
                         </p>
+                        <div class="project-requirements">
+                          <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/assets/stats/compatibility.json" name="download_release_requirements">Release requirements</a>
+                          <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/gradle/libs.versions.toml" name="download_source_requirements">Source requirements</a>
+                        </div>
+                        <div class="project-badges" hidden>
+                          <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/assets/stats/compatibility.json">
+                            <span name="download_release_label" data-value="tag">Release {tag}</span>
+                            <span name="download_android_minimum" data-value="releaseMinimum">Min. {android}</span>
+                          </a>
+                          <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/gradle/libs.versions.toml">
+                            <span name="download_source_label">Source (main)</span>
+                            <span name="download_android_minimum" data-value="mainMinimum">Min. {android}</span>
+                          </a>
+                          <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/assets/stats/compatibility.json">
+                            <span name="feature_compatibility_release_target">Release target</span>
+                            <span name="feature_compatibility_target" data-value="releaseTarget">API {level}</span>
+                          </a>
+                          <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/assets/stats/compatibility.json">
+                            <span name="feature_compatibility_release_maximum">Release max API</span>
+                            <span name="feature_compatibility_maximum" data-value="releaseMax">None declared</span>
+                          </a>
+                          <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/gradle/libs.versions.toml">
+                            <span name="feature_compatibility_main_target">Main target</span>
+                            <span name="feature_compatibility_target" data-value="mainTarget">API {level}</span>
+                          </a>
+                          <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/ComposeN-Zik/build.gradle.kts">
+                            <span name="feature_compatibility_main_maximum">Main max API</span>
+                            <span name="feature_compatibility_maximum" data-value="mainMax">None declared</span>
+                          </a>
+                          <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/ComposeN-Zik/build.gradle.kts" class="project-stack">
+                            <span name="feature_compatibility_stack_label">Android stack</span>
+                            <span data-value="mobileStack"></span>
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1506,6 +1574,20 @@
                   <p name="download_description" class="section-paragraph">
                     Download N-Zik Now.
                   </p>
+                  <div class="project-requirements">
+                    <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/assets/stats/compatibility.json" name="download_release_requirements">Release requirements</a>
+                    <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/gradle/libs.versions.toml" name="download_source_requirements">Source requirements</a>
+                  </div>
+                  <div class="project-badges" hidden>
+                    <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/assets/stats/compatibility.json">
+                      <span name="download_release_label" data-value="tag">Release {tag}</span>
+                      <span name="download_android_minimum" data-value="releaseMinimum">Min. {android}</span>
+                    </a>
+                    <a href="https://github.com/N-Zik-Group/N-Zik/blob/main/gradle/libs.versions.toml">
+                      <span name="download_source_label">Source (main)</span>
+                      <span name="download_android_minimum" data-value="mainMinimum">Min. {android}</span>
+                    </a>
+                  </div>
                   <div class="cta-cta">
                     <a tabindex="0" href="https://github.com/N-Zik-Group/N-Zik/releases/latest">
                       <span class="localized-badge"><span class="localized-badge-icon"><img src="images/get-it-on/GitHub.png" alt="" /></span><span name="download_get_it_on_github">Get it on GitHub</span></span>
@@ -1531,15 +1613,35 @@
                   </div>
                   <div class="pc-companion">
                     <h3 class="section-title">N-Zik Desktop Compagnon</h3>
-                    <p class="section-paragraph" name="download_companion_description">
-                      The desktop companion for Windows and Linux: pair it with your
-                      phone over local Wi-Fi (QR code or manual code), then browse
-                      your library, manage the queue and listen on a large screen
-                      while your phone streams the audio through an embedded VLC,
-                      no VLC install needed. The phone stays the single source of
-                      truth, and the companion is a transitional product on the way
-                      to the standalone N-Zik desktop app.
+                    <p class="section-paragraph" name="download_companion_description"
+                       data-i18n-playback="download_companion_playback">
+                      Pair your Android phone over local Wi-Fi using a QR code or manual code.
+                      Browse your library, manage the queue and listen on your computer while
+                      your phone streams the music. Windows and Flatpak include VLC. Other
+                      Linux builds require VLC on your system. The companion relies on the
+                      phone until the standalone desktop app is available.
                     </p>
+                    <div class="project-requirements">
+                      <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon#-requirements" name="download_companion_requirements">Desktop requirements</a>
+                    </div>
+                    <div class="project-badges" hidden>
+                      <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon#-requirements">
+                        <span name="download_companion_systems_label">Desktop</span>
+                        <span data-value="platforms"></span>
+                      </a>
+                      <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon#-requirements">
+                        <span name="download_companion_phone_label">Requires</span>
+                        <span name="download_companion_phone" data-value="phone">Paired {platform} phone</span>
+                      </a>
+                      <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon#-requirements">
+                        <span name="download_companion_audio_label">Linux audio</span>
+                        <span name="download_companion_audio" data-value="audio">System {player} or {package}</span>
+                      </a>
+                      <a href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/blob/main/ComposeN-Zik/build.gradle.kts" class="project-stack">
+                        <span name="download_companion_stack_label">Desktop stack</span>
+                        <span data-value="desktopStack"></span>
+                      </a>
+                    </div>
                     <div class="cta-cta">
                       <a tabindex="0" href="https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/releases/latest">
                         <span class="localized-badge"><span class="localized-badge-icon"><img src="images/get-it-on/GitHub.png" alt="" /></span><span name="download_get_the_desktop_companion_on_github">Get the desktop companion on GitHub</span></span>
@@ -1673,6 +1775,7 @@
       </footer>
     </div>
     <script src="js/main.min.js"></script>
+    <script src="js/compatibility.js"></script>
 
     <script type="text/javascript">
       const languages = Array.from(
@@ -1687,6 +1790,7 @@
         multilingual.updateLanguageLabels();
         multilingual.setAttribute(document.documentElement);
       })();
+      if (typeof ProjectBadges !== "undefined") ProjectBadges.load(multilingual);
       reveal();
     </script>
   </body>

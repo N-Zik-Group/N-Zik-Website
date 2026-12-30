@@ -9,6 +9,7 @@ class Multilingual {
   // In mixed catalogs, compare only phrases known to appear as English copies.
   static englishCopyKeys = new Set([
     "download_companion_description",
+    "download_companion_playback",
     "download_description",
     "download_desktop_on_devglobe",
     "download_get_it_on_androidfreeware",
@@ -294,24 +295,40 @@ class Multilingual {
   getString(name) {
     return this.hasTranslation(name) ? this.selectedValues[name] : this.defaultValues[name];
   }
+  updateText(el, name) {
+    const playbackKey = el.getAttribute("data-i18n-playback");
+    const playback = playbackKey && this.getString(playbackKey);
+    let value = this.getString(name);
+    let language = this.stringLanguage(name);
+    // Previous exports described all Linux builds as bundling VLC.
+    if (playbackKey && (!playback || value?.split("{playback}").length !== 2)) {
+      value = this.defaultValues[name];
+      language = "en";
+    }
+    if (!value) return;
+    el.setAttribute("lang", language);
+    el.setAttribute("dir", this.directionFor(language));
+    const lines = (text) => text.split("\n").flatMap((line, index) =>
+      index ? [document.createElement("br"), line] : [line],
+    );
+    if (playback && value.includes("{playback}")) {
+      const [before, after] = value.split("{playback}");
+      const detail = document.createElement("span");
+      detail.lang = this.stringLanguage(playbackKey);
+      detail.dir = this.directionFor(detail.lang);
+      detail.replaceChildren(...lines(playback));
+      el.replaceChildren(...lines(before), detail, ...lines(after));
+    } else {
+      el.replaceChildren(...lines(value));
+    }
+  }
   updateDom() {
     const allElements = Array.prototype.slice.call(
       document.body.getElementsByTagName("*"),
     );
     allElements.forEach((el) => {
       const name = el.getAttribute("name");
-      if (name) {
-        const value = this.getString(name);
-        if (value) {
-          const language = this.stringLanguage(name);
-          el.setAttribute("lang", language);
-          el.setAttribute("dir", this.directionFor(language));
-          const lines = value.split("\n");
-          el.replaceChildren(...lines.flatMap((line, index) =>
-            index ? [document.createElement("br"), line] : [line],
-          ));
-        }
-      }
+      if (name) this.updateText(el, name);
       for (const attribute of ["alt", "aria-label"]) {
         const key = el.getAttribute("data-i18n-" + attribute);
         const value = key && this.getString(key);
@@ -339,6 +356,7 @@ class Multilingual {
       const language = label.getAttribute("lang");
       if (language) link.setAttribute("lang", language);
     }
+    this.renderBadges?.();
     if (typeof updateThemeIcon === "function") updateThemeIcon();
   }
   updateLanguageLabels() {

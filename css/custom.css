@@ -534,6 +534,66 @@ body.dark .section-dropdown {
   }
 }
 
+.project-requirements:not([hidden]),
+.project-badges:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 20px;
+}
+
+.project-requirements a {
+  color: #36517c;
+  font-size: 0.875rem;
+  padding-inline: 0.25em;
+  text-decoration: underline;
+}
+
+body.dark .project-requirements a {
+  color: #abbad0;
+}
+
+.project-badges a {
+  display: inline-flex;
+  max-inline-size: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+  text-align: center;
+  text-decoration: none;
+  font: 400 11px/1.35 Verdana, "DejaVu Sans", sans-serif;
+  letter-spacing: normal;
+}
+
+.project-badges a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px #555;
+}
+
+.project-badges span {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  min-block-size: 20px;
+  padding-inline: 5px;
+  overflow-wrap: anywhere;
+  background: linear-gradient(#ffffff1f, #00000014), #555;
+}
+
+.project-badges span + span {
+  background-color: #0665c6;
+}
+
+.project-badges .project-stack span + span {
+  background-color: #6f42c1;
+}
+
+.feature-extended .project-badges,
+.feature-extended .project-requirements {
+  margin: 16px 0 0;
+}
+
 /* Center and align the store badges (hero + download sections) */
 .cta-cta,
 .hero-cta- {
@@ -717,7 +777,7 @@ body.dark .hero-cta- .pc-companion .devglobe-caption {
   }
 }
 
-/* 3 Phones Side-by-Side Layout — same approach as two-phones */
+/* 3 Phones Side-by-Side Layout - same approach as two-phones */
 .mockup-container.three-phones {
   position: relative;
   display: flex;
@@ -778,7 +838,7 @@ body.dark .hero-cta- .pc-companion .devglobe-caption {
   }
 }
 
-/* 4 Mockups Fan Layout — home size, no reduction */
+/* 4 Mockups Fan Layout - home size, no reduction */
 .mockup-container.four-phones {
   position: relative;
   display: flex;

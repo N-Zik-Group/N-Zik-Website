@@ -2,6 +2,7 @@
 
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -74,12 +75,53 @@ class TranslationReferences(HTMLParser):
             self.in_body = False
 
 
+class ProjectBadges(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.section = None
+        self.group = None
+        self.items = {}
+        self.links = []
+        self.labels = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id") in ("hero", "feature-compatibility", "download"):
+            self.section = self.items.setdefault(attrs["id"], [])
+        if tag == "div" and attrs.get("class") == "project-badges":
+            self.group = []
+            self.section.append(self.group)
+            if "hidden" not in attrs:
+                raise ValueError("Invalid snapshot values would be visible before the page loads")
+        elif tag == "a" and self.group is not None:
+            self.links.append(attrs["href"])
+        elif tag == "span" and self.group is not None:
+            if "name" in attrs:
+                self.labels.append([attrs["name"], ""])
+            if "data-value" in attrs:
+                self.group.append(attrs["data-value"])
+        elif attrs.get("name") in ("download_get_it_on_github", "download_get_the_desktop_companion_on_github"):
+            self.section.append(attrs["name"])
+        elif tag == "a" and attrs.get("name", "").endswith("_requirements"):
+            self.links.append(attrs["href"])
+            self.section.append(attrs["name"])
+
+    def handle_data(self, data):
+        if self.group is not None and data.strip():
+            self.labels[-1][1] += data.strip()
+
+    def handle_endtag(self, tag):
+        if tag == "div":
+            self.group = None
+
+
 class StringResourcesTest(unittest.TestCase):
     def setUp(self):
         self.source_files = sorted((LOCALIZATION / "source").glob("*.xml"))
         self.locales = sorted(path for path in (LOCALIZATION / "translations").iterdir() if path.is_dir())
         self.files = self.source_files + [p for locale in self.locales for p in locale.glob("*.xml")]
-        self.source_keys = {entry.attrib["name"] for path in self.source_files for entry in load_catalog(path)}
+        self.source = {entry.attrib["name"]: entry.text for path in self.source_files for entry in load_catalog(path)}
+        self.source_keys = set(self.source)
 
     def test_loader_and_source_catalogs_match(self):
         self.assertEqual({path.name for path in self.source_files}, set(CATALOGS))
@@ -115,6 +157,35 @@ class StringResourcesTest(unittest.TestCase):
         references = TranslationReferences()
         references.feed((ROOT / "index.html").read_text(encoding="utf-8"))
         self.assertEqual(references.keys, self.source_keys)
+
+    def test_companion_html_includes_the_same_playback_message_without_javascript(self):
+        template = self.source["download_companion_description"]
+        self.assertEqual(template.count("{playback}"), 1)
+        message = template.replace("{playback}", self.source["download_companion_playback"])
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        paragraphs = re.findall(r'name="download_companion_description"\s+'
+                                r'data-i18n-playback="download_companion_playback">([^<]+)</p>', html)
+        self.assertEqual([" ".join(p.split()) for p in paragraphs], [message, message])
+
+    def test_project_badges_match_catalogs_and_precede_their_downloads(self):
+        page = ProjectBadges()
+        page.feed((ROOT / "index.html").read_text(encoding="utf-8"))
+        mobile = ["tag", "releaseMinimum", "mainMinimum"]
+        desktop = ["platforms", "phone", "audio", "desktopStack"]
+        fallbacks = ["download_release_requirements", "download_source_requirements"]
+        downloads = [*fallbacks, mobile, "download_get_it_on_github", "download_companion_requirements",
+                     desktop, "download_get_the_desktop_companion_on_github"]
+        self.assertEqual(page.items["hero"], downloads)
+        self.assertEqual(page.items["download"], downloads)
+        details = mobile + ["releaseTarget", "releaseMax", "mainTarget", "mainMax", "mobileStack"]
+        self.assertEqual(page.items["feature-compatibility"], [*fallbacks, details])
+        for key, text in page.labels:
+            self.assertEqual(text, self.source[key])
+            self.assertNotRegex(text, r"[0-9]")
+        self.assertTrue(page.links)
+        for link in page.links:
+            self.assertTrue(link.startswith("https://github.com/N-Zik-Group/N-Zik"))
+            self.assertNotIn("/tag/", link)
 
     def test_keys_follow_semantic_domains(self):
         for key in self.source_keys:
