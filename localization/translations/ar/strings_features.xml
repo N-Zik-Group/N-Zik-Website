@@ -14,6 +14,13 @@
     <string name="feature_carousel_title">عرض لاعب كاروسل.</string>
     <string name="feature_classic_player_alt">لاعب كلاسيكي</string>
     <string name="feature_compatibility_description">استمتع بالموسيقى الخاصة بك في كل مكان! N-Zik متوافق مع Android Mobile, Android Tablet, Android Auto, Android Automotive, وAndroid TV. (نظام التشغيل في وقت لاحق).</string>
+    <string name="feature_compatibility_main_maximum">الحد الأقصى الرئيسي لـ API</string>
+    <string name="feature_compatibility_main_target">الهدف الرئيسي</string>
+    <string name="feature_compatibility_maximum">لم يعلن أي</string>
+    <string name="feature_compatibility_release_maximum">إصدار الحد الأقصى من API</string>
+    <string name="feature_compatibility_release_target">هدف الإصدار</string>
+    <string name="feature_compatibility_stack_label">تكدس الأندرويد</string>
+    <string name="feature_compatibility_target">API {level}</string>
     <string name="feature_compatibility_title">توافق الأجهزة المتعددة.</string>
     <string name="feature_dark_theme_alt">السمة المظلمة</string>
     <string name="feature_discord_description">إظهار الفيس الموسيقي الحالي الخاص بك عن طريق عرض مسار التشغيل الخاص بك مباشرة على ملف ديسكورد الشخصي.</string>
