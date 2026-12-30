@@ -14,6 +14,13 @@
     <string name="feature_carousel_title">Karusell spelare vy.</string>
     <string name="feature_classic_player_alt">Klassisk spelare</string>
     <string name="feature_compatibility_description">Njut av din musik överallt! N-Zik är kompatibel med Android Mobile, Android Tablet, Android Auto, Android Automotive, och Android TV. (Senare Wear OS).</string>
+    <string name="feature_compatibility_main_maximum">Huvud max API</string>
+    <string name="feature_compatibility_main_target">Huvudmål</string>
+    <string name="feature_compatibility_maximum">Ingen deklarerad</string>
+    <string name="feature_compatibility_release_maximum">Släpp max API</string>
+    <string name="feature_compatibility_release_target">Släpp mål</string>
+    <string name="feature_compatibility_stack_label">Android stack</string>
+    <string name="feature_compatibility_target">API {level}</string>
     <string name="feature_compatibility_title">Flera enhetskompatibilitet.</string>
     <string name="feature_dark_theme_alt">Mörkt tema</string>
     <string name="feature_discord_description">Visa upp din nuvarande musikkänsla genom att visa ditt spelspår direkt på din Discord-profil.</string>
