@@ -14,6 +14,13 @@
     <string name="feature_carousel_title">カルーセルプレイヤービュー。</string>
     <string name="feature_classic_player_alt">クラシックプレイヤー</string>
     <string name="feature_compatibility_description">どこでもあなたの音楽をお楽しみください! N-Zikは、Androidモバイル、Androidタブレット、Android自動、Android自動車、Androidテレビと互換性があります。</string>
+    <string name="feature_compatibility_main_maximum">メイン最大API</string>
+    <string name="feature_compatibility_main_target">メインターゲット</string>
+    <string name="feature_compatibility_maximum">何も宣言されませんでした</string>
+    <string name="feature_compatibility_release_maximum">最大APIをリリース</string>
+    <string name="feature_compatibility_release_target">リリースターゲット</string>
+    <string name="feature_compatibility_stack_label">Android スタック</string>
+    <string name="feature_compatibility_target">API {level}</string>
     <string name="feature_compatibility_title">複数デバイスの互換性。</string>
     <string name="feature_dark_theme_alt">ダークテーマ</string>
     <string name="feature_discord_description">Discordプロフィールに直接トラックを表示することで、現在の音楽的な雰囲気を披露しましょう。</string>

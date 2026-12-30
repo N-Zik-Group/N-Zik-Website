@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="download_companion_description">Il compagno desktop per Windows e Linux: abbinalo con il telefono tramite Wi-Fi locale (codice QR o codice manuale), quindi sfoglia la tua libreria, gestire la coda e ascoltare su un grande schermo mentre il telefono trasmette l\'audio attraverso un VLC incorporato, non è necessario installare VLC. Il telefono rimane la singola fonte di verità, e il compagno è un prodotto transitorio sulla strada per l\'app desktop standalone N-Zik.</string>
+    <string name="download_android_minimum">Min. {android}</string>
+    <string name="download_companion_audio">{player} o {package}</string>
+    <string name="download_companion_audio_label">Audio Linux</string>
+    <string name="download_companion_description">Accoppia il tuo telefono Android tramite Wi-Fi locale utilizzando un codice QR o un codice manuale. Sfoglia la tua biblioteca, gestisci la coda e ascolta sul tuo computer mentre il telefono trasmette la musica. {playback} Il compagno si affida al telefono fino a quando l\'app desktop standalone non è disponibile.</string>
+    <string name="download_companion_phone">Telefono {platform} accoppiato</string>
+    <string name="download_companion_phone_label">Richiede</string>
     <string name="download_companion_platforms">N-Zik Desktop Compagnon · Windows &amp; Linux</string>
+    <string name="download_companion_playback">Windows e Flatpak includono VLC. Altre build Linux richiedono VLC sul tuo sistema.</string>
+    <string name="download_companion_requirements">Requisiti del desktop</string>
+    <string name="download_companion_stack_label">Pila desktop</string>
+    <string name="download_companion_systems_label">Desktop</string>
     <string name="download_description">Scarica N-Zik Ora.</string>
     <string name="download_desktop_on_devglobe">N-Zik Desktop Compagnon lanciato su DevGlobe</string>
     <string name="download_get_it_on_androidfreeware">Scaricalo su AndroidFreeware</string>
@@ -15,5 +24,9 @@
     <string name="download_get_the_desktop_companion_beta_on_github">Ottieni il compagno desktop (Beta) su GitHub</string>
     <string name="download_get_the_desktop_companion_on_github">Ottieni il compagno desktop su GitHub</string>
     <string name="download_launched_on_devglobe">Lanciato su DevGlobe</string>
+    <string name="download_release_label">Rilascia {tag}</string>
+    <string name="download_release_requirements">Requisiti di emissione</string>
+    <string name="download_source_label">Fonte (principale)</string>
+    <string name="download_source_requirements">Requisiti di origine</string>
     <string name="download_title">Ascolta la tua musica preferita</string>
 </resources>

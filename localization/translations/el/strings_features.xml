@@ -14,6 +14,13 @@
     <string name="feature_carousel_title">Προβολή Παίκτη Carousel.</string>
     <string name="feature_classic_player_alt">Κλασικός παίκτης</string>
     <string name="feature_compatibility_description">Απολαύστε τη μουσική σας παντού! N-Zik είναι συμβατό με Android Mobile, Android Tablet, Android Auto, Android Automotive, και Android TV. (Later Wear OS).</string>
+    <string name="feature_compatibility_main_maximum">Κύριο μέγιστο API</string>
+    <string name="feature_compatibility_main_target">Κύριος στόχος</string>
+    <string name="feature_compatibility_maximum">Δεν έχει δηλωθεί</string>
+    <string name="feature_compatibility_release_maximum">Απελευθέρωση μέγιστου API</string>
+    <string name="feature_compatibility_release_target">Στόχος ελευθέρωσης</string>
+    <string name="feature_compatibility_stack_label">Στοίβα Android</string>
+    <string name="feature_compatibility_target">API {level}</string>
     <string name="feature_compatibility_title">Πολλαπλή Συμβατότητα Συσκευών.</string>
     <string name="feature_dark_theme_alt">Σκοτεινό Θέμα</string>
     <string name="feature_discord_description">Εμφάνιση του τρέχοντος μουσικού vibe εμφανίζοντας το τραγούδι σας απευθείας στο προφίλ σας Discord.</string>

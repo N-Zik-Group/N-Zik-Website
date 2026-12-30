@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="download_companion_description">Kompanor stacjonarny dla Windows i Linux: sparowuj go z telefonem przez lokalne Wi-Fi (kod QR lub ręczny kod), a następnie przeglądaj bibliotekę, zarządzaj kolejką i słuchaj na dużym ekranie, podczas gdy telefon streamuje dźwięk przez osadzony VLC, instalacja VLC nie jest potrzebna. Telefon pozostaje pojedynczym źródłem prawdy, a towarzysz jest produktem przejściowym w drodze do samodzielnej aplikacji desktopowej N-Zik.</string>
+    <string name="download_android_minimum">Min. {android}</string>
+    <string name="download_companion_audio">System {player} lub {package}</string>
+    <string name="download_companion_audio_label">Dźwięk Linux</string>
+    <string name="download_companion_description">Sparuj swój telefon z Androidem przez lokalne Wi-Fi za pomocą kodu QR lub kodu ręcznego. Przeglądaj bibliotekę, zarządzaj kolejką i słuchaj na komputerze, gdy telefon streamuje muzykę. {playback} Towarzyszący korzysta z telefonu, dopóki nie będzie dostępna samodzielna aplikacja stacjonarna.</string>
+    <string name="download_companion_phone">Porażony numer telefonu {platform}</string>
+    <string name="download_companion_phone_label">Wymaga</string>
     <string name="download_companion_platforms">N-Zik Desktop Compagnon · Windows &amp; Linux</string>
+    <string name="download_companion_playback">Windows i Flatpak zawierają VLC. Inne wersje Linux wymagają VLC w Twoim systemie.</string>
+    <string name="download_companion_requirements">Wymagania na pulpicie</string>
+    <string name="download_companion_stack_label">Stos pulpitu</string>
+    <string name="download_companion_systems_label">Pulpit</string>
     <string name="download_description">Pobierz N-Zik teraz.</string>
     <string name="download_desktop_on_devglobe">Pulpit N-Zik wystrzelony na DevGlobe</string>
     <string name="download_get_it_on_androidfreeware">Pobierz na AndroidFreeware</string>
@@ -15,5 +24,9 @@
     <string name="download_get_the_desktop_companion_beta_on_github">Pobierz kompanora (Beta) na GitHub</string>
     <string name="download_get_the_desktop_companion_on_github">Pobierz kompanora na GitHub</string>
     <string name="download_launched_on_devglobe">Uruchomiono na DevGlobe</string>
+    <string name="download_release_label">Wydaj {tag}</string>
+    <string name="download_release_requirements">Wymagania dotyczące zwolnienia</string>
+    <string name="download_source_label">Źródło (główne)</string>
+    <string name="download_source_requirements">Wymagania dotyczące źródła</string>
     <string name="download_title">Słuchaj swojej ulubionej muzyki</string>
 </resources>

@@ -14,6 +14,13 @@
     <string name="feature_carousel_title">旋转播放器视图。</string>
     <string name="feature_classic_player_alt">经典播放器</string>
     <string name="feature_compatibility_description">随时随地畅享音乐！N-Zik 支持 Android Mobile、Android Tablet、Android Auto、Android Automotive 和 Android TV。（之后将支持 Wear OS）</string>
+    <string name="feature_compatibility_main_maximum">Main max API</string>
+    <string name="feature_compatibility_main_target">主要目标</string>
+    <string name="feature_compatibility_maximum">未声明</string>
+    <string name="feature_compatibility_release_maximum">发布最大API</string>
+    <string name="feature_compatibility_release_target">发布目标</string>
+    <string name="feature_compatibility_stack_label">安卓应用</string>
+    <string name="feature_compatibility_target">API {level}</string>
     <string name="feature_compatibility_title">多设备兼容性。</string>
     <string name="feature_dark_theme_alt">暗色主题</string>
     <string name="feature_discord_description">直接在您的 Discord 个人资料上显示您正在播放的曲目，从而显示您当前的乐曲。</string>

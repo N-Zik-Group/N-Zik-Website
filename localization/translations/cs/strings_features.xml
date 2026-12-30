@@ -14,6 +14,13 @@
     <string name="feature_carousel_title">Carousel Player View.</string>
     <string name="feature_classic_player_alt">Klasický přehrávač</string>
     <string name="feature_compatibility_description">Užijte si svou hudbu všude! N-Zik je kompatibilní s Android Mobile, Android Tablet, Android Auto, Android Automotive a Android TV (později Wear OS).</string>
+    <string name="feature_compatibility_main_maximum">Hlavní max API</string>
+    <string name="feature_compatibility_main_target">Hlavní cíl</string>
+    <string name="feature_compatibility_maximum">Žádné nedeklarované</string>
+    <string name="feature_compatibility_release_maximum">Vydání max API</string>
+    <string name="feature_compatibility_release_target">Cíl vydání</string>
+    <string name="feature_compatibility_stack_label">Android zásobník</string>
+    <string name="feature_compatibility_target">API {level}</string>
     <string name="feature_compatibility_title">Více kompatibility zařízení.</string>
     <string name="feature_dark_theme_alt">Tmavý motiv</string>
     <string name="feature_discord_description">Ukažte svou aktuální hudební vipou zobrazením tvé skladby přímo na tvém Discordu profilu.</string>
