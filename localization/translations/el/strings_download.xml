@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="download_companion_description">Ο σύντροφος του υπολογιστή γραφείου για Windows και Linux: συνδέστε το με το τηλέφωνό σας μέσω τοπικού Wi-Fi (QR code ή χειροκίνητος κώδικας) και στη συνέχεια περιηγηθείτε στη βιβλιοθήκη σας, διαχειρίζεται την ουρά και να ακούσετε σε μια μεγάλη οθόνη, ενώ το τηλέφωνό σας μεταδίδει τον ήχο μέσω ενός ενσωματωμένου VLC, δεν χρειάζεται εγκατάσταση VLC. Το τηλέφωνο παραμένει η ενιαία πηγή της αλήθειας, και ο σύντροφος είναι ένα μεταβατικό προϊόν στο δρόμο προς την αυτόνομη N-Zik desktop app.</string>
+    <string name="download_android_minimum">Min. {android}</string>
+    <string name="download_companion_audio">Σύστημα {player} ή {package}</string>
+    <string name="download_companion_audio_label">Linux ήχος</string>
+    <string name="download_companion_description">Συνδέστε το Android τηλέφωνό σας με τοπικό Wi-Fi χρησιμοποιώντας έναν κωδικό QR ή χειροκίνητο κώδικα. Περιηγηθείτε στη βιβλιοθήκη σας, διαχειριστείτε την ουρά και ακούστε στον υπολογιστή σας, ενώ το τηλέφωνό σας μεταδίδει τη μουσική. {playback} Ο σύντροφος βασίζεται στο τηλέφωνο μέχρι να είναι διαθέσιμη η αυτόνομη εφαρμογή για υπολογιστές.</string>
+    <string name="download_companion_phone">Paired {platform} phone</string>
+    <string name="download_companion_phone_label">Απαιτεί</string>
     <string name="download_companion_platforms">N-Zik Υπολογιστής Γραφείου Compagnon · Windows &amp; Linux</string>
+    <string name="download_companion_playback">Τα Windows και Flatpak περιλαμβάνουν VLC. Άλλα Linux χτίζουν απαιτούν VLC στο σύστημά σας.</string>
+    <string name="download_companion_requirements">Απαιτήσεις επιφάνειας εργασίας</string>
+    <string name="download_companion_stack_label">Στοίβα επιφάνειας εργασίας</string>
+    <string name="download_companion_systems_label">Επιφάνεια Εργασίας</string>
     <string name="download_description">Κατεβάστε Το N-Zik Τώρα.</string>
     <string name="download_desktop_on_devglobe">N-Zik Υπολογιστής γραφείου Compagnon ξεκίνησε στο DevGlobe</string>
     <string name="download_get_it_on_androidfreeware">Αποκτήστε το στο AndroidFreeware</string>
@@ -15,5 +24,9 @@
     <string name="download_get_the_desktop_companion_beta_on_github">Αποκτήστε τον σύντροφο επιφάνειας εργασίας (Beta) στο GitHub</string>
     <string name="download_get_the_desktop_companion_on_github">Αποκτήστε τον σύντροφο της επιφάνειας εργασίας στο GitHub</string>
     <string name="download_launched_on_devglobe">Ξεκίνησε στο DevGlobe</string>
+    <string name="download_release_label">Release {tag}</string>
+    <string name="download_release_requirements">Απαιτήσεις απελευθέρωσης</string>
+    <string name="download_source_label">Πηγή (κύρια)</string>
+    <string name="download_source_requirements">Απαιτήσεις πηγής</string>
     <string name="download_title">Ακούστε την αγαπημένη σας μουσική</string>
 </resources>
