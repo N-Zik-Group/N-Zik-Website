@@ -1,11 +1,11 @@
 <!-- Thanks for the contribution! 🙌
-     Fill in what applies to your PR and tick the matching boxes — leave the rest unchecked (don't delete them). -->
+     Fill in what applies to your PR and tick the matching boxes - leave the rest unchecked (don't delete them). -->
 
 ## 📋 What are you changing?
 <!-- The problem, your solution, context and decisions. If similar work already exists, link it and explain how this PR differs. -->
 
 ## 🔗 Related issues
-<!-- Avoid words that auto-close the issue ("fixes", "closes") — use the `issue https://...` format. -->
+<!-- Avoid words that auto-close the issue ("fixes", "closes") - use the `issue https://...` format. -->
 - Issue: `issue https://github.com/N-Zik-Group/N-Zik-Website/issues/…`
 
 ## 🚀 Type of change
@@ -19,8 +19,8 @@
 
 ## 🤖 Made with AI?
 <!-- Just tells us whether an AI agent helped produce this change. -->
-- [ ] 🤖 Yes — an AI agent helped produce this change
-- [ ] 👤 No — I wrote it myself, no AI assistance
+- [ ] 🤖 Yes - an AI agent helped produce this change
+- [ ] 👤 No - I wrote it myself, no AI assistance
 
 ## 📸 Screenshots / video
 <!-- Before/after for visual changes (image, GIF or MP4). Skip if not applicable. -->
@@ -42,11 +42,11 @@
 - [ ] I tested this change myself before opening the PR
 - [ ] No force push, no rewritten history
 - [ ] Branch named `feat/…`, `fix/…` or `chore/…`
-- [ ] Commits follow the repo convention — e.g. `feat(hero): rework download badges`
+- [ ] Commits follow the repo convention - e.g. `feat(hero): rework download badges`
   <!-- `type(scope): description` · English · imperative · under 72 chars · no final period · issue links as `issue https://...` -->
 
 ### 🌍 i18n
-- [ ] New/changed strings go in the matching English catalog in `localization/source/` — I didn't hand-edit any `localization/translations/` file (Crowdin-managed)
+- [ ] New/changed strings go in the matching English catalog in `localization/source/` - I didn't hand-edit any `localization/translations/` file (Crowdin-managed)
 - [ ] If I added a locale: I configured the locale under `localization/translations/<locale>/` **and** added the language to the footer selector in `index.html`
 
 ### 🏗️ Code
@@ -54,7 +54,7 @@
 - [ ] No secrets or tokens in the diff
 
 ### 🧪 Verification
-- [ ] Verified with a local HTTP server (`python -m http.server`) — opening `index.html` via `file://` breaks the i18n loader
+- [ ] Verified with a local HTTP server (`python -m http.server`) - opening `index.html` via `file://` breaks the i18n loader
 
 ## 🗒️ Anything else?
 -
