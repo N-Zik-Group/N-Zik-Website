@@ -14,6 +14,13 @@
     <string name="feature_carousel_title">Carousel Player View.</string>
     <string name="feature_classic_player_alt">Giocatore classico</string>
     <string name="feature_compatibility_description">Goditi la tua musica ovunque! N-Zik è compatibile con Android Mobile, Android Tablet, Android Auto, Android Automotive, e Android TV (Later Wear OS).</string>
+    <string name="feature_compatibility_main_maximum">Principale max API</string>
+    <string name="feature_compatibility_main_target">Obiettivo principale</string>
+    <string name="feature_compatibility_maximum">Nessuno dichiarato</string>
+    <string name="feature_compatibility_release_maximum">Rilascia API max</string>
+    <string name="feature_compatibility_release_target">Destinazione rilascio</string>
+    <string name="feature_compatibility_stack_label">Stack Android</string>
+    <string name="feature_compatibility_target">API {level}</string>
     <string name="feature_compatibility_title">Compatibilità Dispositivo Multiplo.</string>
     <string name="feature_dark_theme_alt">Tema Scuro</string>
     <string name="feature_discord_description">Mostra la tua atmosfera musicale attuale mostrando la tua traccia di visualizzazione direttamente sul tuo profilo Discord.</string>
