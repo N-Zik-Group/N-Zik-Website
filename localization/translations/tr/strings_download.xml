@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="download_android_minimum">Min. {android}</string>
-    <string name="download_companion_audio">System {player} or {package}</string>
-    <string name="download_companion_audio_label">Linux audio</string>
-    <string name="download_companion_description">Pair your Android phone over local Wi-Fi using a QR code or manual code. Browse your library, manage the queue and listen on your computer while your phone streams the music. {playback} The companion relies on the phone until the standalone desktop app is available.</string>
-    <string name="download_companion_phone">Paired {platform} phone</string>
-    <string name="download_companion_phone_label">Requires</string>
+    <string name="download_companion_audio">Sistem {player} veya {package}</string>
+    <string name="download_companion_audio_label">Linux ses</string>
+    <string name="download_companion_description">Android telefonunuzu bir QR kod veya manuel kod kullanarak yerel Wi-Fi ağı üzerinden eşleştirin. Telefonunuz müzik akışını gerçekleştirirken, bilgisayarınızdan müzik kitaplığınızı tarayın, çalma listesini yönetin ve müzik dinleyin. {playback} Bağımsız masaüstü uygulaması kullanıma sunulana kadar bu yardımcı uygulama telefona bağlı olarak çalışır.</string>
+    <string name="download_companion_phone">Eşleştirilmiş {platform} telefon</string>
+    <string name="download_companion_phone_label">Gereksinimler</string>
     <string name="download_companion_platforms">N-Zik Masaüstü Yardımcısı · Windows &amp; Linux</string>
-    <string name="download_companion_playback">Windows and Flatpak include VLC. Other Linux builds require VLC on your system.</string>
-    <string name="download_companion_requirements">Desktop requirements</string>
-    <string name="download_companion_stack_label">Desktop stack</string>
-    <string name="download_companion_systems_label">Desktop</string>
+    <string name="download_companion_playback">Windows ve Flatpak VLC’yi içerir. Diğer Linux sürümleri için sisteminizde VLC’nin yüklü olması gerekir.</string>
+    <string name="download_companion_requirements">Masaüstü bilgisayar gereksinimleri</string>
+    <string name="download_companion_stack_label">Masaüstü yığını</string>
+    <string name="download_companion_systems_label">Masaüstü</string>
     <string name="download_description">N-Zik’i şimdi indirin.</string>
     <string name="download_desktop_on_devglobe">N-Zik Masaüstü Yardımcısı, DevGlobe\'da yayınlandı</string>
     <string name="download_get_it_on_androidfreeware">AndroidFreeware\'den indirin</string>
@@ -24,9 +24,9 @@
     <string name="download_get_the_desktop_companion_beta_on_github">GitHub\'dan masaüstü yardımcısı (Beta) uygulamasını indirin</string>
     <string name="download_get_the_desktop_companion_on_github">GitHub\'dan masaüstü uygulamasını indirin</string>
     <string name="download_launched_on_devglobe">N-Zik DevGlobe\'da yayınlandı</string>
-    <string name="download_release_label">Release {tag}</string>
-    <string name="download_release_requirements">Release requirements</string>
-    <string name="download_source_label">Source (main)</string>
-    <string name="download_source_requirements">Source requirements</string>
+    <string name="download_release_label">Sürüm {tag}</string>
+    <string name="download_release_requirements">Yayın gereksinimleri</string>
+    <string name="download_source_label">Kaynak (ana)</string>
+    <string name="download_source_requirements">Kaynak gereksinimleri</string>
     <string name="download_title">En sevdiğiniz müzikleri dinleyin</string>
 </resources>
